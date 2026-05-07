@@ -1,53 +1,130 @@
-# Challenge 2
+# Wallet Manager
 
-The idea with this test is to allow us to better comprehend the skills of candidates to developer jobs, in various experience levels.
+Application developed for the technical challenge.
 
-This test should be completed by you on your own, in your own time. Take as much time as you need, but usually this test shouldn't take more than a couple of hours to be done.
+The system allows managing users and their virtual wallets, including credits, debits and transaction history.
 
-## Delivery instructions
+---
 
-Download the instructions this repo and, once done, put all project files in a .zip file or a git repository and send it to your contact at Forlav.
+# Technologies
 
-## Project description
+- Ruby on Rails
+- PostgreSQL
+- Ruby 3.2.2
+- Rails 8
+- JSON API
 
-Your job is create an application to manage users and their respective virtual wallets.
+---
 
-Each user has one virtual wallet. Each virtual wallet has multiple entries for credits and debits.
+# Features
 
-Throu the web interface, you will need to:
-- List users;
-- Add a new user;
-- Edit an existing user;
-- Show the user's details including his virtual wallet current balance;
-- Credit or debit money to the user's virtual wallet;
-- List the user's virtual wallet entries ordered by date and time.
+- List users
+- Create users
+- View user details
+- Automatic wallet creation
+- Credit wallet
+- Debit wallet
+- Prevent negative balance
+- View wallet balance
+- List wallet transactions
+- Filter transactions by date range
+- JSON API
 
-You will also need to create three API endpoints to:
-- Credit or debit money to the user's virtual wallet;
-- Retrieve an user's virtual wallet current balance;
-- Retrieve an user's virtual wallet entries in a period of time.
+---
 
-Your application MUST:
-- Be written in Ruby 2.4 or greater;
-- Be written in Rails 5.2 or greater;
-- Use a relational database such as PostgreSQL, MySQL or SQLite;
-- Accept and return JSON in the API endpoints;
-- Be simple to configure and execute, running on a Unix-compatible environment (Linux or macOS).
+# Setup
 
-Your application doesn't need to:
+## Clone repository
 
-- Deal with authentication or authorization (bonus points if it does, though, specially via oAuth);
-- Use Docker (bonus points if it does);
-- Be pretty.
+```bash
+git clone <repository-url>
+```
 
-## Review
+## Install dependencies
 
-Your project will be evaluated by the following criteria:
+```bash
+bundle install
+```
 
-- Does the application fulfill the basic requirements?
-- Did you document how to configure and run the application?
-- Did you provide API documentation?
-- Did you follow closely the project specification?
-- Quality of the code itself, how it's strutured and how it complies with good object-oriented practices
-- Quality and coverage of unit / funcional / automated tests
-- Familiarity with the standard libraries of the language and other packages
+## Create database
+
+```bash
+rails db:create
+rails db:migrate
+```
+
+## Start server
+
+```bash
+rails s
+```
+
+Application will run at:
+
+```txt
+http://localhost:3000
+```
+
+---
+
+# API Endpoints
+
+## Get wallet balance
+
+```http
+GET /api/users/:id/wallet/balance
+```
+
+Example response:
+
+```json
+{
+  "balance": 100
+}
+```
+
+---
+
+## Get wallet entries
+
+```http
+GET /api/users/:id/wallet/entries
+```
+
+Filter by period:
+
+```http
+GET /api/users/:id/wallet/entries?start_date=2026-05-01&end_date=2026-05-31
+```
+
+---
+
+## Create wallet entry
+
+```http
+POST /api/users/:id/wallet/entries
+```
+
+Body:
+
+```json
+{
+  "amount": 100,
+  "entry_type": "credit",
+  "description": "Deposit"
+}
+```
+
+---
+
+# Business Rules
+
+- Every user automatically receives a wallet
+- Wallet balance is calculated dynamically
+- Debits greater than balance are not allowed
+
+---
+
+# Author
+
+Lígia Kaylanne

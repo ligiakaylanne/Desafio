@@ -1,0 +1,19 @@
+<h1>Editar Usuário</h1>
+
+<%= form_with model: @user do |form| %>
+
+  <div>
+    <%= form.label :name, "Nome" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Email" %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.submit "Atualizar Usuário" %>
+  </div>
+
+<% end %>

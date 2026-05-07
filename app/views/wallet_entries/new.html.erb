@@ -1,0 +1,24 @@
+<h1>New Transaction</h1>
+
+<%= form_with model: [@user, @wallet_entry] do |form| %>
+
+  <div>
+    <%= form.label :amount %>
+    <%= form.number_field :amount, step: 0.01 %>
+  </div>
+
+  <div>
+    <%= form.label :entry_type %>
+    <%= form.select :entry_type, [["Credit", "credit"], ["Debit", "debit"]] %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_field :description %>
+  </div>
+
+  <div>
+    <%= form.submit "Save Transaction" %>
+  </div>
+
+<% end %>

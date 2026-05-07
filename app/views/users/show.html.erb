@@ -1,0 +1,34 @@
+<h1><%= @user.name %></h1>
+
+<p>
+  <strong>Email:</strong>
+  <%= @user.email %>
+</p>
+
+<p>
+  <%= link_to "Editar Usuário", edit_user_path(@user) %>
+</p>
+
+<h2>Saldo da Carteira</h2>
+
+<p>
+  <strong>R$ <%= @user.wallet.balance %></strong>
+</p>
+
+<p>
+  <%= link_to "Nova Transação", new_user_wallet_entry_path(@user) %>
+</p>
+
+<h2>Transações</h2>
+
+<ul>
+  <% @user.wallet.wallet_entries.order(created_at: :desc).each do |entry| %>
+    <li>
+      <strong><%= entry.entry_type.upcase %></strong>
+      -
+      R$ <%= entry.amount %>
+      -
+      <%= entry.description %>
+    </li>
+  <% end %>
+</ul>
