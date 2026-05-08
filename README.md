@@ -1,75 +1,105 @@
 # Gerenciador de Carteiras
 
-Aplicação desenvolvida para o desafio técnico.
+Aplicação Rails para gerenciar usuários e suas carteiras virtuais, com interface web e API JSON.
 
-O sistema permite gerenciar usuários e suas carteiras virtuais, incluindo créditos, débitos e histórico de transações.
+Cada usuário possui uma carteira que registra créditos e débitos, calcula saldo automaticamente e mantém o histórico de transações.
 
 ---
 
 ## Tecnologias
 
-- Ruby on Rails
-- PostgreSQL
 - Ruby 3.2.2
 - Rails 8
-- JSON API
+- PostgreSQL
+- Docker / Docker Compose
+- Importmap + Stimulus
+- I18n em português (pt-BR)
 
 ---
 
-## Funcionalidades
+## Recursos implementados
 
 - Listar usuários
-- Criar usuários
-- Visualizar detalhes do usuário
-- Criação automática de carteira
-- Creditar carteira
-- Debitar carteira
-- Impedir saldo negativo
-- Visualizar saldo da carteira
-- Listar transações da carteira
-- Filtrar transações por período
-- API JSON
+- Criar novo usuário
+- Editar usuário existente
+- Exibir detalhes do usuário e saldo da carteira
+- Registrar crédito e débito na carteira
+- Histórico de transações ordenado por data/hora
+- Validação de saldo para impedir débitos maiores que o disponível
+- Formatação de valores em real (R$)
+- Máscara de moeda no input com vírgula automática
+- API JSON com endpoints de saldo, entradas e criação de transações
+- Filtro de entradas por período
 
 ---
 
-## Instalação e Configuração
+## Requisitos
 
-### Clonar repositório
+- Docker
+- Docker Compose
+- Ruby 3.2.2
+- PostgreSQL (opcional se usar Docker)
+
+---
+
+## Como executar
+
+### Com Docker
+
+1. Clone o repositório:
 
 ```bash
-git clone https://github.com/ligiakaylanne/Desafio.git
-cd Desafio
+git clone <URL_DO_REPOSITÓRIO>
+cd challenge-2
 ```
 
-### Instalar dependências
+2. Construa os containers:
+
+```bash
+docker compose build
+```
+
+3. Crie e migre o banco de dados:
+
+```bash
+docker compose run --rm web rails db:create db:migrate
+```
+
+4. Inicie a aplicação:
+
+```bash
+docker compose up
+```
+
+5. Acesse:
+
+```text
+http://localhost:3000
+```
+
+### Sem Docker (opcional)
+
+1. Instale dependências:
 
 ```bash
 bundle install
 ```
 
-### Criar banco de dados
+2. Crie e migre o banco de dados:
 
 ```bash
-docker-compose run --rm web rails db:create db:migrate
+rails db:create db:migrate
 ```
 
-### Iniciar servidor
+3. Inicie o servidor:
 
 ```bash
-docker-compose up
+rails server
 ```
-
-A aplicação estará rodando em:
-
-```
-http://localhost:3000
-```
-
-**Nota:** Este projeto utiliza Docker para o ambiente de desenvolvimento. Certifique-se de ter o Docker e Docker Compose instalados.
 
 ---
 
-## Endpoints da API
+## API JSON
 
 ### Obter saldo da carteira
 
@@ -77,7 +107,7 @@ http://localhost:3000
 GET /api/users/:id/wallet/balance
 ```
 
-Exemplo de resposta:
+Resposta de exemplo:
 
 ```json
 {
@@ -93,11 +123,10 @@ Exemplo de resposta:
 GET /api/users/:id/wallet/entries
 ```
 
-Filtrar por período:
+Parâmetros opcionais:
 
-```http
-GET /api/users/:id/wallet/entries?start_date=2026-05-01&end_date=2026-05-31
-```
+- `start_date=YYYY-MM-DD`
+- `end_date=YYYY-MM-DD`
 
 Exemplo de resposta:
 
@@ -131,7 +160,7 @@ Corpo da requisição:
 }
 ```
 
-Exemplo de resposta:
+Resposta de exemplo:
 
 ```json
 {
@@ -145,11 +174,41 @@ Exemplo de resposta:
 
 ---
 
-## Regras de Negócio
+## Rotas principais
 
-- Todo usuário recebe automaticamente uma carteira
-- O saldo da carteira é calculado dinamicamente
+- `GET /` — lista de usuários
+- `GET /users/new` — novo usuário
+- `GET /users/:id` — detalhes do usuário
+- `GET /users/:id/edit` — editar usuário
+- `GET /users/:user_id/wallet_entries/new` — nova transação
+
+---
+
+## Testes
+
+A suíte de testes está disponível em `test/`.
+
+Para executar os testes:
+
+```bash
+docker compose exec web rails test
+```
+
+---
+
+## Regras de negócio
+
+- Cada usuário recebe uma carteira automaticamente
+- O saldo é calculado como créditos menos débitos
 - Débitos maiores que o saldo não são permitidos
+- Valores exibidos no front-end usam formatação de real brasileiro
+
+---
+
+## Observações
+
+- O projeto foi desenvolvido para ser simples de configurar e executar em ambientes Unix.
+- Autenticação não está implementada, pois não é exigido no desafio.
 
 ---
 
