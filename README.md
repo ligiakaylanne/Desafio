@@ -49,7 +49,7 @@ Cada usuário possui uma carteira que registra créditos e débitos, calcula sal
 1. Clone o repositório:
 
 ```bash
-git clone <URL_DO_REPOSITÓRIO>
+git clone <https://github.com/ligiakaylanne/Desafio.git>
 cd challenge-2
 ```
 
