@@ -1,11 +1,19 @@
-<h1>Usuários</h1>
+<div class="card">
+  <div class="page-header">
+    <h1>Usuários</h1>
+    <p>Gerencie usuários e acesse rapidamente a carteira e o histórico.</p>
+  </div>
+</div>
 
-<%= link_to "Novo Usuário", new_user_path %>
-
-<ul>
+<div class="card user-list">
   <% @users.each do |user| %>
-    <li>
-      <%= link_to user.name, user_path(user) %>
-    </li>
+    <div class="user-card">
+      <div>
+        <%= link_to user.name, user_path(user) %>
+        <p><%= user.email %></p>
+      </div>
+
+      <%= link_to "Ver detalhes", user_path(user), class: "button button--secondary" %>
+    </div>
   <% end %>
-</ul>
+</div>

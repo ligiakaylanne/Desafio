@@ -24,8 +24,24 @@
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Gerenciador de Carteiras</h1>
+          <p>Gestão simples de usuários, saldo e histórico de transações.</p>
+        </div>
+
+        <nav class="page-actions">
+          <%= link_to "Usuários", users_path, class: "button button--secondary" %>
+          <%= link_to "Novo Usuário", new_user_path, class: "button button--primary" %>
+        </nav>
+      </header>
+
+      <%= render "shared/flash" %>
+
+      <main class="container">
+        <%= yield %>
+      </main>
+    </div>
   </body>
 </html>

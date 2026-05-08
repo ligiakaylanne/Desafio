@@ -1,28 +1,43 @@
-<h1>Nova Transação</h1>
-
-<%= form_with model: [@user, @wallet_entry] do |form| %>
-
-  <div>
-    <%= form.label :amount, "Valor" %>
-    <%= form.number_field :amount, step: 0.01 %>
+<div class="card">
+  <div class="page-header">
+    <h1>Nova Transação</h1>
+    <p>Registre um crédito ou débito na carteira do usuário.</p>
   </div>
 
-  <div>
-    <%= form.label :entry_type, "Tipo" %>
-    <%= form.select :entry_type, [["Crédito", "credit"], ["Débito", "debit"]] %>
-  </div>
+  <%= form_with model: [@user, @wallet_entry], local: true do |form| %>
+    <% if @wallet_entry.errors.any? %>
+      <div class="form-errors">
+        <h2><%= pluralize(@wallet_entry.errors.count, "erro") %> impedem o salvamento:</h2>
+        <ul>
+          <% @wallet_entry.errors.full_messages.each do |error| %>
+            <li><%= error %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
 
-  <div>
-    <%= form.label :description, "Descrição" %>
-    <%= form.text_field :description %>
-  </div>
+    <div class="form-group">
+      <%= form.label :amount, "Valor" %>
+      <%= form.text_field :amount,
+        inputmode: "decimal",
+        placeholder: "Ex: 150,00",
+        data: { controller: "currency", action: "input->currency#format" },
+        class: "currency-input" %>
+    </div>
 
-  <div>
-    <%= form.submit "Salvar Transação" %>
-  </div>
+    <div class="form-group">
+      <%= form.label :entry_type, "Tipo" %>
+      <%= form.select :entry_type, [["Crédito", "credit"], ["Débito", "debit"]] %>
+    </div>
 
-<% end %>
+    <div class="form-group">
+      <%= form.label :description, "Descrição" %>
+      <%= form.text_field :description, placeholder: "Motivo da transação" %>
+    </div>
 
-<p>
-  <%= link_to "Voltar para Usuário", user_path(@user) %>
-</p>
+    <div class="form-actions">
+      <%= form.submit "Salvar Transação", class: "button button--primary" %>
+      <%= link_to "Voltar para Usuário", user_path(@user), class: "button button--secondary" %>
+    </div>
+  <% end %>
+</div>

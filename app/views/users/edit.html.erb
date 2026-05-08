@@ -1,23 +1,10 @@
-<h1>Editar Usuário</h1>
-
-<%= form_with model: @user do |form| %>
-
-  <div>
-    <%= form.label :name, "Nome" %>
-    <%= form.text_field :name %>
+<div class="card">
+  <div class="page-header">
+    <h1>Editar Usuário</h1>
+    <p>Atualize o nome ou email do usuário.</p>
   </div>
 
-  <div>
-    <%= form.label :email, "Email" %>
-    <%= form.email_field :email %>
-  </div>
-
-  <div>
-    <%= form.submit "Atualizar Usuário" %>
-  </div>
-
-<% end %>
-
-<p>
-  <%= link_to "Voltar para Usuário", user_path(@user) %>
-</p>
+  <%= form_with model: @user, local: true do |form| %>
+    <%= render "form", form: form %>
+  <% end %>
+</div>

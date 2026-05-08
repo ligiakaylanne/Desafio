@@ -1,0 +1,25 @@
+<% if form.object.errors.any? %>
+  <div class="form-errors">
+    <h2><%= pluralize(form.object.errors.count, "erro") %> impedem o salvamento:</h2>
+    <ul>
+      <% form.object.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<div class="form-group">
+  <%= form.label :name, "Nome" %>
+  <%= form.text_field :name, placeholder: "Nome completo" %>
+</div>
+
+<div class="form-group">
+  <%= form.label :email, "Email" %>
+  <%= form.email_field :email, placeholder: "usuario@exemplo.com" %>
+</div>
+
+<div class="form-actions">
+  <%= form.submit class: "button button--primary" %>
+  <%= link_to "Cancelar", users_path, class: "button button--secondary" %>
+</div>

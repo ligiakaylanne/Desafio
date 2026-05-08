@@ -1,38 +1,51 @@
-<h1><%= @user.name %></h1>
+<div class="card card-grid">
+  <div>
+    <h1><%= @user.name %></h1>
+    <p><strong>Email:</strong> <%= @user.email %></p>
+    <p><%= link_to "Editar Usuário", edit_user_path(@user), class: "button button--secondary" %></p>
+  </div>
 
-<p>
-  <strong>Email:</strong>
-  <%= @user.email %>
-</p>
+  <div class="wallet-summary">
+    <div class="card">
+      <h2>Saldo da Carteira</h2>
+      <strong><%= number_to_currency(@user.wallet.balance, unit: "R$ ", separator: ",", delimiter: ".") %></strong>
+      <p class="status-badge"><%= @user.wallet.wallet_entries.count %> transações</p>
+    </div>
 
-<p>
-  <%= link_to "Editar Usuário", edit_user_path(@user) %>
-</p>
+    <div class="card">
+      <h2>Ações</h2>
+      <%= link_to "Nova Transação", new_user_wallet_entry_path(@user), class: "button button--primary" %>
+      <%= link_to "Voltar para Usuários", users_path, class: "button button--secondary" %>
+    </div>
+  </div>
+</div>
 
-<h2>Saldo da Carteira</h2>
+<div class="card">
+  <h2>Transações</h2>
 
-<p>
-  <strong>R$ <%= @user.wallet.balance %></strong>
-</p>
+  <% entries = @user.wallet.wallet_entries.order(created_at: :desc) %>
 
-<p>
-  <%= link_to "Nova Transação", new_user_wallet_entry_path(@user) %>
-</p>
-
-<h2>Transações</h2>
-
-<ul>
-  <% @user.wallet.wallet_entries.order(created_at: :desc).each do |entry| %>
-    <li>
-      <strong><%= entry.entry_type.upcase %></strong>
-      -
-      R$ <%= entry.amount %>
-      -
-      <%= entry.description %>
-    </li>
+  <% if entries.any? %>
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Descrição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% entries.each do |entry| %>
+          <tr>
+      <td><%= entry.created_at.in_time_zone('America/Sao_Paulo').strftime("%d/%m/%Y %H:%M") %></td>            <td><%= entry.entry_type.titleize %></td>
+            <td><%= number_to_currency(entry.amount, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+            <td><%= entry.description.presence || "-" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Sem transações registradas para este usuário.</p>
   <% end %>
-</ul>
-
-<p>
-  <%= link_to "Voltar para Usuários", users_path %>
-</p>
+</div>
