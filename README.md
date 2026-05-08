@@ -1,12 +1,12 @@
-# Wallet Manager
+# Gerenciador de Carteiras
 
-Application developed for the technical challenge.
+Aplicação desenvolvida para o desafio técnico.
 
-The system allows managing users and their virtual wallets, including credits, debits and transaction history.
+O sistema permite gerenciar usuários e suas carteiras virtuais, incluindo créditos, débitos e histórico de transações.
 
 ---
 
-# Technologies
+## Tecnologias
 
 - Ruby on Rails
 - PostgreSQL
@@ -16,115 +16,143 @@ The system allows managing users and their virtual wallets, including credits, d
 
 ---
 
-# Features
+## Funcionalidades
 
-- List users
-- Create users
-- View user details
-- Automatic wallet creation
-- Credit wallet
-- Debit wallet
-- Prevent negative balance
-- View wallet balance
-- List wallet transactions
-- Filter transactions by date range
-- JSON API
+- Listar usuários
+- Criar usuários
+- Visualizar detalhes do usuário
+- Criação automática de carteira
+- Creditar carteira
+- Debitar carteira
+- Impedir saldo negativo
+- Visualizar saldo da carteira
+- Listar transações da carteira
+- Filtrar transações por período
+- API JSON
 
 ---
 
-# Setup
+## Instalação e Configuração
 
-## Clone repository
+### Clonar repositório
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/ligiakaylanne/Desafio.git
+cd Desafio
 ```
 
-## Install dependencies
+### Instalar dependências
 
 ```bash
 bundle install
 ```
 
-## Create database
+### Criar banco de dados
 
 ```bash
-rails db:create
-rails db:migrate
+docker-compose run --rm web rails db:create db:migrate
 ```
 
-## Start server
+### Iniciar servidor
 
 ```bash
-rails s
+docker-compose up
 ```
 
-Application will run at:
+A aplicação estará rodando em:
 
-```txt
+```
 http://localhost:3000
 ```
 
+**Nota:** Este projeto utiliza Docker para o ambiente de desenvolvimento. Certifique-se de ter o Docker e Docker Compose instalados.
+
 ---
 
-# API Endpoints
+## Endpoints da API
 
-## Get wallet balance
+### Obter saldo da carteira
 
 ```http
 GET /api/users/:id/wallet/balance
 ```
 
-Example response:
+Exemplo de resposta:
 
 ```json
 {
-  "balance": 100
+  "balance": 100.0
 }
 ```
 
 ---
 
-## Get wallet entries
+### Obter entradas da carteira
 
 ```http
 GET /api/users/:id/wallet/entries
 ```
 
-Filter by period:
+Filtrar por período:
 
 ```http
 GET /api/users/:id/wallet/entries?start_date=2026-05-01&end_date=2026-05-31
 ```
 
+Exemplo de resposta:
+
+```json
+[
+  {
+    "id": 1,
+    "amount": 100.0,
+    "entry_type": "credit",
+    "description": "Depósito",
+    "created_at": "2026-05-07T12:00:00.000Z"
+  }
+]
+```
+
 ---
 
-## Create wallet entry
+### Criar entrada na carteira
 
 ```http
 POST /api/users/:id/wallet/entries
 ```
 
-Body:
+Corpo da requisição:
 
 ```json
 {
-  "amount": 100,
+  "amount": 100.0,
   "entry_type": "credit",
-  "description": "Deposit"
+  "description": "Depósito"
+}
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "id": 1,
+  "amount": 100.0,
+  "entry_type": "credit",
+  "description": "Depósito",
+  "created_at": "2026-05-07T12:00:00.000Z"
 }
 ```
 
 ---
 
-# Business Rules
+## Regras de Negócio
 
-- Every user automatically receives a wallet
-- Wallet balance is calculated dynamically
-- Debits greater than balance are not allowed
+- Todo usuário recebe automaticamente uma carteira
+- O saldo da carteira é calculado dinamicamente
+- Débitos maiores que o saldo não são permitidos
 
 ---
 
-# Author
+## Autor
 
 Lígia Kaylanne

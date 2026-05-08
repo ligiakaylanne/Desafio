@@ -1,0 +1,25 @@
+pt-BR:
+  activerecord:
+    models:
+      user: Usuário
+      wallet: Carteira
+      wallet_entry: Transação
+    attributes:
+      user:
+        name: Nome
+        email: E-mail
+      wallet_entry:
+        amount: Valor
+        entry_type: Tipo
+        description: Descrição
+    errors:
+      messages:
+        record_invalid: "A validação falhou: %{errors}"
+        blank: não pode ficar em branco
+        taken: já está em uso
+        inclusion: não está incluído na lista
+      models:
+        wallet_entry:
+          attributes:
+            amount:
+              insufficient_balance: não pode ser maior que o saldo disponível
